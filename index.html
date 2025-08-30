@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickRite - Premium E-Commerce Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#" onclick="showPage('landing')">PickRite</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('landing')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('shop')">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <div class="input-group me-2">
+                        <input type="text" class="form-control" placeholder="Search products...">
+                        <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="cart-icon ms-3 me-3 pt-2">
+                        <a href="#" onclick="showPage('cart')" class="text-dark position-relative">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <section id="landing" class="page-section active-page">
+        <!-- Hero Section -->
+        <div class="hero-section text-center">
+            <div class="container p-5">
+                <h1 class="display-4 fw-bold mb-4">PickRite store </h1>
+                <p class="lead mb-4">Discover the latest trends and get up to 30% off on selected items</p>
+                <button class="btn btn-primary btn-lg px-4 py-2" onclick="showPage('shop')">Shop Now <i class="fas fa-arrow-right ms-2"></i></button>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="container mb-5">
+            <h2 class="text-center mb-4">Featured Products</h2>
+            <div class="row" id="featuredProducts">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="container mb-5">
+            <h2 class="text-center mb-4">Shop by Category</h2>
+            <div class="row">
+                <div class="btn col-md-3 col-6 mb-4">
+                    <div class="category-card bg-white shadow-sm">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h5>Clothing</h5>
+                        <p class="text-muted">Latest fashion trends</p>
+                    </div>
+                </div>
+                <div class="btn col-md-3 col-6 mb-4">
+                    <div class="category-card bg-white shadow-sm">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h5>Electronics</h5>
+                        <p class="text-muted">Gadgets & devices</p>
+                    </div>
+                </div>
+                <div class="btn col-md-3 col-6 mb-4">
+                    <div class="category-card bg-white shadow-sm">
+                        <div class="category-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h5>Home & Living</h5>
+                        <p class="text-muted">Furniture & decor</p>
+                    </div>
+                </div>
+                <div class="btn col-md-3 col-6 mb-4">
+                    <div class="category-card bg-white shadow-sm">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h5>Jewelry</h5>
+                        <p class="text-muted">Exclusive collections</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="bg-primary text-white py-5">
+            <div class="container text-center">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p class="mb-4">Get updates on new products and special offers</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email address">
+                            <button class="btn btn-dark">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Page -->
+    <section id="shop" class="page-section">
+        <div class="shop-header">
+            <div class="container text-center">
+                <h1>Our Products</h1>
+                <p class="lead">Discover our wide range of products</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <span class="me-2">Sort by:</span>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                    Recommended
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                                    <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                                    <li><a class="dropdown-item" href="#">Highest Rated</a></li>
+                                    <li><a class="dropdown-item" href="#">Most Popular</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <span id="productCount">20 products</span>
+                        </div>
+                    </div>
+
+                    <div class="row" id="shopProducts">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <nav aria-label="Page navigation" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-section">
+        <div class="about-hero">
+            <div class="container">
+                <h1 class="display-4 fw-bold">About PickRite</h1>
+                <p class="lead">Your trusted partner in online shopping</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2010, PickRite started as a small boutique and has grown into a leading e-commerce platform. Our mission is to provide high-quality products at affordable prices with exceptional customer service.</p>
+                    <p>We believe that shopping should be an enjoyable experience, which is why we've designed our website to be user-friendly and our products to meet the highest standards.</p>
+                    <p>Today, we serve customers worldwide with a wide range of products including electronics, clothing, jewelry, and home goods.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded" alt="Our Store">
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-12 text-center mb-4">
+                    <h2>Our Values</h2>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="category-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h4>Quality</h4>
+                    <p>We carefully select all our products to ensure they meet our high standards of quality and durability.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="category-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h4>Value</h4>
+                    <p>We offer competitive prices and regular discounts to make quality products accessible to everyone.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="category-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>Support</h4>
+                    <p>Our customer service team is available 24/7 to help with any questions or concerns you may have.</p>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-12 text-center mb-4">
+                    <h2>Meet Our Team</h2>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="team-img" alt="Team Member">
+                        <h4>Michael Johnson</h4>
+                        <p class="text-muted">CEO & Founder</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="team-img" alt="Team Member">
+                        <h4>Sarah Williams</h4>
+                        <p class="text-muted">Head of Marketing</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="team-img" alt="Team Member">
+                        <h4>David Chen</h4>
+                        <p class="text-muted">Lead Developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-section">
+        <div class="shop-header">
+            <div class="container text-center">
+                <h1>Contact Us</h1>
+                <p class="lead">We'd love to hear from you</p>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Address</h4>
+                        <p>123 Ikeja<br>Lagos, Nigeria 23456</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>(234) 456-7890<br>(234) 765-4321</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>info@PickRite.com<br>support@PickRite.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title text-center mb-4">Send us a Message</h3>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Page -->
+    <section id="product" class="page-section">
+        <div class="container py-5">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active" id="productCategory">Category</li>
+                </ol>
+            </nav>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="main-product-img text-center mb-3">
+                        <img src="" class="img-fluid" id="mainProductImage" alt="Product Image">
+                    </div>
+                    <div class="row" id="productThumbnails">
+                        <!-- Thumbnails will be added here -->
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h2 id="productTitle">Product Title</h2>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="me-3">
+                            <span class="fw-bold text-primary fs-4" id="productPrice">$0.00</span>
+                            <span class="text-decoration-line-through text-muted ms-2" id="productOldPrice">$0.00</span>
+                        </div>
+                        <span class="badge bg-success" id="productRating">4.5</span>
+                    </div>
+                    
+                    <p id="productDescription">Product description will be loaded here.</p>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="quantity-controls d-flex me-4">
+                            <button class="btn btn-outline-secondary quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" class="form-control text-center mx-2" value="1" min="1" id="productQuantity" style="width: 60px;">
+                            <button class="btn btn-outline-secondary quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <button class="btn btn-primary flex-grow-1" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                        </button>
+                    </div>
+                    
+                    <div class="product-details mt-4">
+                        <h5>Product Details</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Category:</strong> <span id="productCategoryDetail">Category</span></li>
+                            <li><strong>Availability:</strong> In Stock</li>
+                            <li><strong>Shipping:</strong> Free shipping for orders over $50</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart" class="page-section">
+        <div class="container py-5">
+            <h2 class="mb-4">Your Shopping Cart</h2>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div id="cartItems">
+                                <!-- Cart items will be loaded here -->
+                                <div class="text-center py-4" id="emptyCartMessage">
+                                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                                    <h5>Your cart is empty</h5>
+                                    <p>Start shopping to add items to your cart</p>
+                                    <button class="btn btn-primary" onclick="showPage('landing')">Continue Shopping</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="cartSubtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span id="cartShipping">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span id="cartTax">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total</strong>
+                                <strong id="cartTotal">$0.00</strong>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="showPage('checkout')" id="checkoutBtn" disabled>Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section id="checkout" class="page-section">
+        <div class="container py-5">
+            <h2 class="mb-4">Checkout</h2>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="checkout-form mb-4">
+                        <h4 class="mb-4">Billing Information</h4>
+                        <form id="billingForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">State</label>
+                                    <select class="form-select" required>
+                                        <option selected disabled>Select state</option>
+                                        <option>Lagos</option>
+                                        <option>Abuja</option>
+                                        <option>Porthacourt</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label class="form-label">ZIP</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="shippingAddressCheck">
+                                <label class="form-check-label" for="shippingAddressCheck">
+                                    Shipping address same as billing
+                                </label>
+                            </div>
+                            
+                            <div id="shippingAddress" style="display: none;">
+                                <h4 class="mb-4">Shipping Information</h4>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">State</label>
+                                        <select class="form-select">
+                                            <option selected disabled>Select state</option>
+                                            <option>Lagos</option>
+                                            <option>Abuja</option>
+                                            <option>Porthacourt</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 mb-3">
+                                        <label class="form-label">ZIP</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 class="mb-4 mt-5">Payment Information</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Card Number</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Expiration Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="saveCardInfo">
+                                <label class="form-check-label" for="saveCardInfo">
+                                    Save card information for next time
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            <div id="checkoutItems">
+                                <!-- Checkout items will be loaded here -->
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="checkoutSubtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span id="checkoutShipping">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span id="checkoutTax">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total</strong>
+                                <strong id="checkoutTotal">$0.00</strong>
+                            </div>
+                            <button class="btn btn-success w-100" onclick="placeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>PickRite</h5>
+                    <p>Premium e-commerce destination for fashion, electronics, home goods and more.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Shop</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none" onclick="showPage('shop')">All Products</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Clothing</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Electronics</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Home & Living</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-white text-decoration-none" onclick="showPage('contact')">Contact</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Ikeja, Lagos, Nigeria</li>
+                        <li><i class="fas fa-phone me-2"></i> (234) 810-2018-277</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@PickRite.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>© 2025 PickRite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
